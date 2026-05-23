@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import PropTypes from "prop-types";
+import PropTypes from 'prop-types';
 import { useLocation } from "react-router-dom";
 
 /* ═══════════════════════════════════════════════════════════
@@ -295,22 +295,21 @@ const Ic = {
    DATA
 ═══════════════════════════════════════════════════════════ */
 const SERVICES = [
-  { id: "income-tax-filing", icon: <Ic.Tax />, title: "Income Tax Filing", desc: "Accurate, timely ITR filing for salaried employees, freelancers, and business owners.", tag: "Most Popular" },
-  { id: "gst-registration", icon: <Ic.Gst />, title: "GST Registration", desc: "Fast, compliant GST onboarding for new businesses and growing teams.", tag: null },
-  { id: "gst-returns", icon: <Ic.Gst />, title: "GST Returns", desc: "Clean monthly and quarterly filing workflows with full compliance visibility.", tag: null },
-  { id: "company-registration", icon: <Ic.Biz />, title: "Company Registration", desc: "Start your business with the right legal structure, filings, and registrations.", tag: null },
-  { id: "roc-compliance", icon: <Ic.Roc />, title: "ROC Compliance", desc: "Stay audit-ready with annual MCA filings and statutory compliance support.", tag: null },
-  { id: "financial-consulting", icon: <Ic.Fin />, title: "Financial Consulting", desc: "Practical tax planning, cash-flow advisory, and financial strategy for growth.", tag: "Premium" },
+  { icon: <Ic.Tax />, title: "Income Tax Filing", desc: "Accurate, timely ITR filing for salaried employees, freelancers, and business owners.", tag: "Most Popular" },
+  { icon: <Ic.Gst />, title: "GST Registration", desc: "Fast, compliant GST onboarding for new businesses and growing teams.", tag: null },
+  { icon: <Ic.Gst />, title: "GST Returns", desc: "Clean monthly and quarterly filing workflows with full compliance visibility.", tag: null },
+  { icon: <Ic.Biz />, title: "Company Registration", desc: "Start your business with the right legal structure, filings, and registrations.", tag: null },
+  { icon: <Ic.Roc />, title: "ROC Compliance", desc: "Stay audit-ready with annual MCA filings and statutory compliance support.", tag: null },
+  { icon: <Ic.Fin />, title: "Financial Consulting", desc: "Practical tax planning, cash-flow advisory, and financial strategy for growth.", tag: "Premium" },
 ];
 const WHY = [
-  { id: "expert-tax-advisors", icon: <Ic.Cap />, title: "Expert Tax Advisors", desc: "Led by experienced professionals who understand filings, compliance, and strategy." },
-  { id: "fast-processing", icon: <Ic.Bolt />, title: "Fast Processing", desc: "Responsive turnaround times with proactive follow-up and deadline-first execution." },
-  { id: "secure-documentation", icon: <Ic.Trust />, title: "Secure Documentation", desc: "Private, organized, and reliable document handling for every client interaction." },
-  { id: "affordable-pricing", icon: <Ic.Wallet />, title: "Affordable Pricing", desc: "Premium service quality with transparent pricing and no hidden fees." },
+  { icon: <Ic.Cap />, title: "Expert Tax Advisors", desc: "Led by experienced professionals who understand filings, compliance, and strategy." },
+  { icon: <Ic.Bolt />, title: "Fast Processing", desc: "Responsive turnaround times with proactive follow-up and deadline-first execution." },
+  { icon: <Ic.Trust />, title: "Secure Documentation", desc: "Private, organized, and reliable document handling for every client interaction." },
+  { icon: <Ic.Wallet />, title: "Affordable Pricing", desc: "Premium service quality with transparent pricing and no hidden fees." },
 ];
 const TESTI = [
   {
-    id: "arun-kumar",
     name: "Arun Kumar",
     role: "Small Business Owner",
     message:
@@ -318,7 +317,6 @@ const TESTI = [
     rating: 5,
   },
   {
-    id: "priya-sharma",
     name: "Priya Sharma",
     role: "Freelancer",
     message:
@@ -326,7 +324,6 @@ const TESTI = [
     rating: 5,
   },
   {
-    id: "rahul-verma",
     name: "Rahul Verma",
     role: "Startup Founder",
     message:
@@ -334,7 +331,6 @@ const TESTI = [
     rating: 5,
   },
   {
-    id: "sneha-iyer",
     name: "Sneha Iyer",
     role: "Working Professional",
     message:
@@ -342,7 +338,6 @@ const TESTI = [
     rating: 5,
   },
   {
-    id: "vikram-singh",
     name: "Vikram Singh",
     role: "Entrepreneur",
     message:
@@ -350,50 +345,18 @@ const TESTI = [
     rating: 5,
   },
 ];
-const MARQUEE = [
-  { id: "income-tax-filing", label: "Income Tax Filing" },
-  { id: "gst-returns", label: "GST Returns" },
-  { id: "business-registration", label: "Business Registration" },
-  { id: "financial-planning", label: "Financial Planning" },
-  { id: "roc-compliance", label: "ROC Compliance" },
-  { id: "tax-advisory", label: "Tax Advisory" },
-  { id: "investment-guidance", label: "Investment Guidance" },
-  { id: "audit-support", label: "Audit Support" },
-  { id: "income-tax-filing-repeat", label: "Income Tax Filing" },
-  { id: "gst-returns-repeat", label: "GST Returns" },
-  { id: "business-registration-repeat", label: "Business Registration" },
-  { id: "financial-planning-repeat", label: "Financial Planning" },
-  { id: "roc-compliance-repeat", label: "ROC Compliance" },
-  { id: "tax-advisory-repeat", label: "Tax Advisory" },
-  { id: "investment-guidance-repeat", label: "Investment Guidance" },
-  { id: "audit-support-repeat", label: "Audit Support" },
-];
+const MARQUEE = ["Income Tax Filing", "GST Returns", "Business Registration", "Financial Planning", "ROC Compliance", "Tax Advisory", "Investment Guidance", "Audit Support"];
 const STATS = [
-  { id: "happy-clients", val: 200, suf: "+", label: "Happy Clients" },
-  { id: "years-experience", val: 5, suf: "+", label: "Years Experience" },
-  { id: "compliance-rate", val: 100, suf: "%", label: "Compliance Rate" },
-  { id: "returns-filed", val: 500, suf: "+", label: "Returns Filed" },
+  { val: 200, suf: "+", label: "Happy Clients" },
+  { val: 5, suf: "+", label: "Years Experience" },
+  { val: 100, suf: "%", label: "Compliance Rate" },
+  { val: 500, suf: "+", label: "Returns Filed" },
 ];
 
 const PROOF = [
   { label: "Client Satisfaction", value: "4.9/5 average rating" },
   { label: "On-time Returns", value: "Deadline-first workflow" },
   { label: "Tax Benefits", value: "Optimization-led advisory" },
-];
-
-const HERO_BADGES = [
-  { id: "secure", icon: <Ic.Shield key="secure-icon" />, label: "100% Secure" },
-  { id: "certified", icon: <Ic.Medal key="certified-icon" />, label: "GST Certified" },
-  { id: "clients", icon: <Ic.Trust key="clients-icon" />, label: "Trusted by 200+ Clients" },
-];
-
-const CHART_POINTS = [
-  { id: "p1", x: 58, y: 162 },
-  { id: "p2", x: 80, y: 146 },
-  { id: "p3", x: 102, y: 155 },
-  { id: "p4", x: 124, y: 138 },
-  { id: "p5", x: 148, y: 143 },
-  { id: "p6", x: 168, y: 132 },
 ];
 
 /* ═══════════════════════════════════════════════════════════
@@ -448,13 +411,6 @@ function Btn({ cls, href, children, style: s }) {
   );
 }
 
-Btn.propTypes = {
-  cls: PropTypes.string,
-  href: PropTypes.string,
-  children: PropTypes.node.isRequired,
-  style: PropTypes.object,
-};
-
 /* ═══════════════════════════════════════════════════════════
    STAT COUNTER
 ═══════════════════════════════════════════════════════════ */
@@ -470,21 +426,15 @@ function Stat({ val, suf, label, delay, go }) {
   );
 }
 
-Stat.propTypes = {
-  val: PropTypes.number.isRequired,
-  suf: PropTypes.string.isRequired,
-  label: PropTypes.string.isRequired,
-  delay: PropTypes.number,
-  go: PropTypes.bool,
-};
-
 /* ═══════════════════════════════════════════════════════════
    MAIN
 ═══════════════════════════════════════════════════════════ */
 export default function SAIConsultingHome() {
   const location = useLocation();
   const [statsGo, setStatsGo] = useState(false);
+  const [activeCard, setActiveCard] = useState(null);
   const [testiIndex, setTestiIndex] = useState(0);
+  const [testiPaused, setTestiPaused] = useState(false);
   const [testiPerView, setTestiPerView] = useState(3);
   const statsRef = useRef(null);
   const dotRef = useRef(null);
@@ -536,12 +486,12 @@ export default function SAIConsultingHome() {
   const clampedTestiIndex = Math.min(testiIndex, maxTestiIndex);
 
   useEffect(() => {
-    if (maxTestiIndex === 0) return;
+    if (testiPaused || maxTestiIndex === 0) return;
     const timer = setInterval(() => {
       setTestiIndex((i) => (i >= maxTestiIndex ? 0 : i + 1));
     }, 3600);
     return () => clearInterval(timer);
-  }, [maxTestiIndex]);
+  }, [testiPaused, maxTestiIndex]);
 
   return (
     <>
@@ -590,9 +540,9 @@ export default function SAIConsultingHome() {
               </div>
 
               <div style={{ display: "flex", gap: 12, flexWrap: "wrap", animation: "fadeIn .9s .7s both" }}>
-                {HERO_BADGES.map((badge) => (
-                  <div key={badge.id} style={{ display: "flex", alignItems: "center", gap: 7, fontSize: 13, color: "#6b7280" }}>
-                    <span className="syne" style={{ fontWeight: 600, display: "inline-flex", alignItems: "center", gap: 6, background: "rgba(255,255,255,.9)", border: "1px solid rgba(187,247,208,.8)", borderRadius: 999, padding: "10px 14px", boxShadow: "0 10px 24px rgba(15,23,42,.05)" }}><span style={{ color: G[600], display: "inline-flex" }}>{badge.icon}</span> {badge.label}</span>
+                  {[[<Ic.Shield key="secure" />, "100% Secure"], [<Ic.Medal key="certified" />, "GST Certified"], [<Ic.Trust key="clients" />, "Trusted by 200+ Clients"]].map(([icon, label]) => (
+                    <div key={label} style={{ display: "flex", alignItems: "center", gap: 7, fontSize: 13, color: "#6b7280" }}>
+                    <span className="syne" style={{ fontWeight: 600, display: "inline-flex", alignItems: "center", gap: 6, background: "rgba(255,255,255,.9)", border: "1px solid rgba(187,247,208,.8)", borderRadius: 999, padding: "10px 14px", boxShadow: "0 10px 24px rgba(15,23,42,.05)" }}><span style={{ color: G[600], display: "inline-flex" }}>{icon}</span> {label}</span>
                   </div>
                 ))}
               </div>
@@ -619,8 +569,8 @@ export default function SAIConsultingHome() {
                   <rect x="48" y="135" width="110" height="36" rx="8" fill={G[600]} opacity="0.09" />
                   <polyline points="58,162 80,146 102,155 124,138 148,143 168,132" stroke={G[600]} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"
                     style={{ strokeDasharray: 400, strokeDashoffset: 400, animation: "drawLine 1.5s .5s ease forwards" }} />
-                  {CHART_POINTS.map((point, i) => (
-                    <circle key={point.id} cx={point.x} cy={point.y} r="3.5" fill={G[600]} style={{ animation: `fadeIn .3s ${.5 + i * .15}s both` }} />
+                  {[[58, 162], [80, 146], [102, 155], [124, 138], [148, 143], [168, 132]].map(([x, y], i) => (
+                    <circle key={`pt-${x}-${y}-${i}`} cx={x} cy={y} r="3.5" fill={G[600]} style={{ animation: `fadeIn .3s ${.5 + i * .15}s both` }} />
                   ))}
                   <rect x="48" y="183" width="48" height="9" rx="4" fill="#f0f0f0" />
                   <rect x="106" y="183" width="52" height="9" rx="4" fill="#f0f0f0" />
@@ -654,10 +604,10 @@ export default function SAIConsultingHome() {
       <div style={{ background: G[600], padding: "14px 0", overflow: "hidden" }}>
         <div style={{ display: "flex", overflow: "hidden" }}>
           <div className="mq-track">
-            {MARQUEE.map((item) => (
-              <span key={item.id} style={{ display: "inline-flex", alignItems: "center", gap: 16, padding: "0 32px", whiteSpace: "nowrap" }}
+            {[...MARQUEE, ...MARQUEE].map((item, i) => (
+              <span key={`${item}-${i}`} style={{ display: "inline-flex", alignItems: "center", gap: 16, padding: "0 32px", whiteSpace: "nowrap" }}
                 className="syne">
-                <span style={{ fontSize: 12.5, fontWeight: 700, letterSpacing: "1px", textTransform: "uppercase", color: "rgba(255,255,255,.85)" }}>{item.label}</span>
+                <span style={{ fontSize: 12.5, fontWeight: 700, letterSpacing: "1px", textTransform: "uppercase", color: "rgba(255,255,255,.85)" }}>{item}</span>
                 <span style={{ color: G[300], fontSize: 16 }}>◆</span>
               </span>
             ))}
@@ -669,7 +619,7 @@ export default function SAIConsultingHome() {
       <div ref={statsRef} style={{ background: "#fff", padding: "64px 28px", borderBottom: "1px solid #f3f4f6" }}>
         <div style={{ maxWidth: 900, margin: "0 auto", display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 40 }}>
           {STATS.map((s, i) => (
-            <Stat key={s.id} val={s.val} suf={s.suf} label={s.label} delay={i * .1} go={statsGo} />
+            <Stat key={s.label} val={s.val} suf={s.suf} label={s.label} delay={i * .1} go={statsGo} />
           ))}
         </div>
       </div>
@@ -685,7 +635,12 @@ export default function SAIConsultingHome() {
 
           <div className="sc-grid rev" style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 22 }}>
             {SERVICES.map((s, i) => (
-              <article key={s.id} className="sc" style={{ transitionDelay: `${i * .04}s` }}>
+              <button key={s.title} className="sc" type="button"
+                onMouseEnter={() => setActiveCard(i)}
+                onMouseLeave={() => setActiveCard(null)}
+                onFocus={() => setActiveCard(i)}
+                onBlur={() => setActiveCard(null)}
+                style={{ transitionDelay: `${i * .04}s`, textAlign: 'left' }}>
                 <div className="snum">{String(i + 1).padStart(2, "0")}</div>
                 {s.tag && (
                   <div style={{ position: "absolute", top: 20, right: 0, color: G[600], fontSize: 10, fontWeight: 700, fontFamily: "'Syne',sans-serif", letterSpacing: "1px", textTransform: "uppercase" }}>{s.tag}</div>
@@ -693,10 +648,10 @@ export default function SAIConsultingHome() {
                 <div className="siw">{s.icon}</div>
                 <h3 className="syne" style={{ fontSize: 17, fontWeight: 700, color: "#0a0f0a", marginBottom: 10 }}>{s.title}</h3>
                 <p style={{ fontSize: 14.5, color: "#6b7280", lineHeight: 1.72 }}>{s.desc}</p>
-                <div className="syne" style={{ marginTop: 22, display: "inline-flex", alignItems: "center", gap: 6, fontSize: 13.5, color: G[600], fontWeight: 700, transition: "gap .2s" }}>
+                <div className="syne" style={{ marginTop: 22, display: "inline-flex", alignItems: "center", gap: activeCard === i ? 10 : 6, fontSize: 13.5, color: G[600], fontWeight: 700, transition: "gap .2s" }}>
                   Enquire Now <Ic.Arrow />
                 </div>
-              </article>
+              </button>
             ))}
           </div>
         </div>
@@ -727,13 +682,13 @@ export default function SAIConsultingHome() {
               </div>
 
               <div style={{ marginTop: 36 }}>
-                <Btn href="/contact" cls="btn-g">Talk to an Expert <Ic.Arrow /></Btn>
+                <Btn href="/#contact-section" cls="btn-g">Talk to an Expert <Ic.Arrow /></Btn>
               </div>
             </div>
 
             <div className="rev" style={{ flex: 1, display: "grid", gridTemplateColumns: "1fr 1fr", gap: 22, minWidth: 320 }}>
               {WHY.map((w, i) => (
-                <div key={w.id} className="wc" style={{ transitionDelay: `${i * .08}s` }}>
+                <div key={w.title} className="wc" style={{ transitionDelay: `${i * .08}s` }}>
                   <span className="wi" style={{ color: G[600], display: "inline-flex", alignItems: "center", justifyContent: "center", width: 40, height: 40 }}>{w.icon}</span>
                   <h3 className="syne" style={{ fontSize: 18, fontWeight: 700, color: "#0a0f0a", marginBottom: 10 }}>{w.title}</h3>
                   <p style={{ fontSize: 15, color: "#6b7280", lineHeight: 1.72 }}>{w.desc}</p>
@@ -751,14 +706,19 @@ export default function SAIConsultingHome() {
             <div className="badge">Client Stories</div>
             <h2 className="pf" style={{ fontSize: "clamp(30px,4vw,48px)", fontWeight: 900, color: "#0a0f0a", letterSpacing: "-0.8px" }}>What Our Clients Say</h2>
           </div>
-          <div className="rev">
+          <section
+            className="rev"
+            aria-label="Testimonials"
+            onMouseEnter={() => setTestiPaused(true)}
+            onMouseLeave={() => setTestiPaused(false)}
+          >
             <div className="testi-window">
               <div className="testi-track" style={{ transform: `translateX(-${(clampedTestiIndex * 100) / testiPerView}%)` }}>
                 {TESTI.map((t) => (
-                  <article key={t.id} className="testi-slide" style={{ minWidth: `${100 / testiPerView}%` }}>
+                  <article key={`${t.name}-${t.role}`} className="testi-slide" style={{ minWidth: `${100 / testiPerView}%` }}>
                     <div className="tc">
                       <div style={{ display: "flex", gap: 3, marginBottom: 18 }}>
-                        {new Array(t.rating || 5).fill(0).map((_, starIdx) => <Ic.Star key={`${t.id}-star-${starIdx}`} />)}
+                        {new Array(t.rating || 5).fill(0).map((_, starIdx) => <Ic.Star key={`${t.name}-star-${starIdx}`} />)}
                       </div>
                       <p style={{ fontSize: 15.5, color: "#374151", lineHeight: 1.86, marginBottom: 24, fontStyle: "italic", maxWidth: 760 }}>
                         "{t.message}"
@@ -787,6 +747,8 @@ export default function SAIConsultingHome() {
                     className="testi-btn"
                     aria-label="Previous testimonial"
                     onClick={() => setTestiIndex((i) => (i <= 0 ? maxTestiIndex : i - 1))}
+                    onFocus={() => setTestiPaused(true)}
+                    onBlur={() => setTestiPaused(false)}
                   >
                     <span aria-hidden="true">‹</span>
                   </button>
@@ -795,29 +757,36 @@ export default function SAIConsultingHome() {
                     className="testi-btn"
                     aria-label="Next testimonial"
                     onClick={() => setTestiIndex((i) => (i >= maxTestiIndex ? 0 : i + 1))}
+                    onFocus={() => setTestiPaused(true)}
+                    onBlur={() => setTestiPaused(false)}
                   >
                     <span aria-hidden="true">›</span>
                   </button>
                 </div>
 
                 <div className="testi-dots">
-                  {Array.from({ length: maxTestiIndex + 1 }, (_, pageIndex) => ({ id: `page-${pageIndex + 1}`, pageIndex: pageIndex + 1 })).map((page) => (
-                    <button
-                      key={page.id}
-                      type="button"
-                      className={`testi-dot ${page.pageIndex - 1 === clampedTestiIndex ? "on" : ""}`}
-                      aria-label={`Go to testimonial ${page.pageIndex}`}
-                      onClick={() => setTestiIndex(page.pageIndex - 1)}
-                    />
-                  ))}
+                  {Array.from({ length: maxTestiIndex + 1 }).map((_, idx) => {
+                    const id = `dot-${idx}`;
+                    return (
+                      <button
+                        key={id}
+                        type="button"
+                        className={`testi-dot ${idx === clampedTestiIndex ? "on" : ""}`}
+                        aria-label={`Go to testimonial ${idx + 1}`}
+                        onClick={() => setTestiIndex(idx)}
+                        onFocus={() => setTestiPaused(true)}
+                        onBlur={() => setTestiPaused(false)}
+                      />
+                    );
+                  })}
                 </div>
 
-                <div className="syne" style={{ fontSize: 11.5, letterSpacing: ".8px", textTransform: "uppercase", color: G[600], fontWeight: 700 }}>
-                  Live Rotation
+                <div className="syne" style={{ fontSize: 11.5, letterSpacing: ".8px", textTransform: "uppercase", color: testiPaused ? "#6b7280" : G[600], fontWeight: 700 }}>
+                  {testiPaused ? "Paused" : "Live Rotation"}
                 </div>
               </div>
             )}
-          </div>
+          </section>
         </div>
       </section>
 
@@ -841,3 +810,18 @@ export default function SAIConsultingHome() {
     </>
   );
 }
+
+Btn.propTypes = {
+  cls: PropTypes.string,
+  href: PropTypes.string,
+  children: PropTypes.node,
+  style: PropTypes.object,
+};
+
+Stat.propTypes = {
+  val: PropTypes.number.isRequired,
+  suf: PropTypes.string,
+  label: PropTypes.string.isRequired,
+  delay: PropTypes.number,
+  go: PropTypes.bool,
+};
